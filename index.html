@@ -15,6 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #who button[aria-pressed=true]{background:#d81b60;color:#fff}#age button[aria-pressed=true]{background:#6b3fd4;color:#fff}.kd{background:#fff0f4;border-radius:12px;padding:6px 10px;font-size:15px}.kd b{color:#b3154f;margin-right:6px}
+@media(max-width:760px){.fld #who button{flex-direction:column;gap:1px;min-height:62px;padding:4px 0}}#who span{word-break:keep-all}
 </style></head><body>
 <style>
 header{background:var(--sea);padding-top:26px;overflow:hidden}.scene{display:block;width:100%;height:clamp(150px,20vw,240px);margin-top:4px}h1{font-size:clamp(34px,6vw,58px);line-height:1.1;font-weight:900}
@@ -416,7 +417,7 @@ const AG=['幼兒到國小都適合','國小以上較好玩','學齡前最適合
 A.forEach((v,i)=>v.i=i);
 const KN={景:'景點',園:'園區',夜:'夜市'},WD='日一二三四五六',dl=v=>v.d=='*'?'每天':[...v.d].map(x=>'週'+WD[x]).join('、');
 const km=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*101.8);
-const fam=()=>S.who=='fam',vis=a=>fam()?!!a.fm:!a.fo,ageOK=a=>S.age=='all'||(S.age=='s'?a.fm.a!=1:a.fm.a!=2),TK={uni:'大專生',fam:'親子家庭'};
+const fam=()=>S.who=='fam',vis=a=>fam()?!!a.fm:!a.fo,ageOK=a=>S.age=='all'||(S.age=='s'?a.fm.a!=1:a.fm.a!=2),TK={uni:'青少年／大專／青職',fam:'親子家庭'};
 const near=(la,lo,k,n,g,max=45)=>A.filter(v=>v.k==k&&(k=='夜'||vis(v))&&(v[1]=='東')==(g=='東')).map(v=>({v,k:km(la,lo,v[2],v[3])})).filter(x=>x.k<max).sort((a,b)=>a.k-b.k).slice(0,n);
 const chip=x=>`<button type="button" class="chip" data-a="${x.v.i}">${ico(x.v.ic,'')}<span>${x.v[0]}<small>${x.v.k=='夜'?dl(x.v)+'・':''}約 ${Math.max(1,Math.round(x.k*1.25))} 公里</small></span></button>`;
 const around=(la,lo,g)=>`<div class="near"><b>附近單點（推估路程）</b><div>${[...near(la,lo,'夜',2,g),...near(la,lo,'園',2,g),...near(la,lo,'景',2,g)].map(chip).join('')}</div></div>`;
@@ -680,7 +681,7 @@ F.oninput=()=>{S.f={n:+F.n.value,d:+F.d.value,dt:F.dt.value,b:+F.b.value,st:+F.s
 F.onsubmit=e=>{e.preventDefault();F.oninput();$('res').scrollIntoView({behavior:'smooth',block:'start'})};
 const sw=k=>{if(k==S.who)return;S['f_'+S.who]=S.f;const o=S.f;S.who=k;S.f=S['f_'+k]||{...FD[k],d:o.d,dt:o.dt,ty:o.ty,ct:o.ct};S.f=PF();delete S.f.fam;S.pi=0;S.it=-1;if(S.pk=='夜')S.pk='all';S.fl.pr=[];S.ut='per';fill()};
 function go(){
- seg('who',[['uni',ico('tent','')+'大專生'],['fam',ico('fam','')+'親子家庭']],S.who,sw);$('age').hidden=!fam()||S.mode=='場地'||S.mode=='行程';if(fam())seg('age',[['all','都可以'],['s','學齡前'],['b','國小以上']],S.age,k=>S.age=k);
+ seg('who',[['uni',ico('tent','')+'<span>青少年／<wbr>大專／<wbr>青職</span>'],['fam',ico('fam','')+'親子家庭']],S.who,sw);$('age').hidden=!fam()||S.mode=='場地'||S.mode=='行程';if(fam())seg('age',[['all','都可以'],['s','學齡前'],['b','國小以上']],S.age,k=>S.age=k);
  if(S.mode=='行程'&&!is().some(x=>x.i==S.it))S.it=(is().find(x=>x.v[3])||is()[0]).i;
  seg('mode',[['場地',ico('tent','')+'找場地'],['遊玩',ico('ball','')+'去哪玩'],['行程',ico('map','')+'看行程'],['安排',ico('wand','')+'幫我安排']],S.mode,k=>S.mode=k);
  seg('reg',R.map(r=>[r,r=='全部'?'全台':r+'部']),S.reg,k=>S.reg=k);
